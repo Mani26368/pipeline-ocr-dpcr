@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: pipeline-dpcr-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    region: frankfurt   # le plus proche de Djibouti parmi les régions Render
+    plan: starter       # ou "free" si tu veux gratuit (s'endort après 15min)
+
+    # Variables d'environnement (à remplir dans le dashboard Render)
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false       # Render demandera la valeur dans l'interface
+
+      - key: SUPABASE_URL
+        sync: false
+
+      - key: SUPABASE_KEY
+        sync: false
+
+      - key: DEBUG
+        value: "false"
+
+    # Health check — Render vérifie que l'API répond correctement
+    healthCheckPath: /health
+
+    # Ressources (EasyOCR + DocTR nécessitent un minimum de RAM)
+    # Le plan Starter inclut 512 MB RAM — suffisant pour 1 worker gunicorn
+    autoDeploy: true    # redéploiement auto à chaque push sur main

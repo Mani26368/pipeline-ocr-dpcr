@@ -1,0 +1,50 @@
+# ── Clés API — NE JAMAIS committer ───────────────────────────────────────────
+.env
+*.env
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# ── Fichiers temporaires du pipeline ─────────────────────────────────────────
+doc_warped*
+carte_grise_warped*
+permis_warped*
+*_norm.jpg
+*_norm.png
+*_aug_*
+*_prepared.jpg
+
+# ── Modèles ML (trop lourds pour Git) ────────────────────────────────────────
+*.pt
+*.pth
+*.onnx
+*.h5
+
+# ── Flutter ───────────────────────────────────────────────────────────────────
+Flutter/.dart_tool/
+Flutter/.flutter-plugins
+Flutter/.flutter-plugins-dependencies
+Flutter/build/
+Flutter/.packages
+Flutter/pubspec.lock
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

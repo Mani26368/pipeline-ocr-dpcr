@@ -1,0 +1,12 @@
+# Ne pas envoyer ces fichiers au daemon Docker (réduit le contexte de build)
+.env
+*.env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.git/
+.gitignore
+render.yaml
+README.md
+*.md
